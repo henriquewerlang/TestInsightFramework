@@ -571,7 +571,7 @@ begin
   ExecuteAssertion(
     procedure
     begin
-      if Expected <> CurrentValue then
+      if FloatToStr(Expected) <> FloatToStr(CurrentValue) then
         RaiseAssert(TValue.From(Expected), TValue.From(CurrentValue), Message);
     end);
 end;

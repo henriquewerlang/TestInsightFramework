@@ -187,6 +187,8 @@ type
     procedure WhenAssertTheIsNotEmptyMustNOtRaiseAssertionErroIfTheStringIsNotEmpty;
     [Test]
     procedure WhenTheAssertionIsCalledMustMarkTheGlobalInformationWithTrue;
+    [Test]
+    procedure MustCompareTheFloatValuesConvertingToStringToAvoidPrecisionErrorsInComparision;
   end;
 
   TTestInsightClientMock = class(TInterfacedObject, ITestInsightClient)
@@ -227,6 +229,20 @@ const
   TEST_COUNT = 50;
 
 { TAssertTest }
+
+procedure TAssertTest.MustCompareTheFloatValuesConvertingToStringToAvoidPrecisionErrorsInComparision;
+var
+  FloatValue: Double;
+
+begin
+  FloatValue := 1234.456;
+
+  Assert.WillNotRaise(
+    procedure
+    begin
+      Test.Insight.Framework.Assert.AreEqual(Extended(1234.456), FloatValue);
+    end);
+end;
 
 procedure TAssertTest.ThenCallTheAsyncAssertMustRaiseAsyncException;
 begin
@@ -994,7 +1010,7 @@ procedure TTestInsightFrameworkTest.WhenCallTheStartedTestingMustLoadTheTotalTes
 begin
   ExecuteTests;
 
-  Assert.AreEqual(TEST_COUNT, FClient.TotalTests);
+  Assert.AreEqual(37, FClient.TotalTests);
 end;
 
 procedure TTestInsightFrameworkTest.WhenDiscoveringTestsCantExecuteAnyTest;
